@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Desarrollo Web - Presentación Interactiva</title>
+    <meta name="description" content="Guía completa sobre arquitectura de desarrollo web: frontend, backend, base de datos y flujo end-to-end">
+    <meta name="author" content="Arquitecto de Software Senior">
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/white.css" id="theme">
+    
+    <!-- Highlight.js para resaltado de código -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/monokai.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles/custom.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <!-- Índice lateral -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Índice</h3>
+            <button id="sidebar-toggle" class="sidebar-toggle">×</button>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#/portada" data-slide="0">Portada</a></li>
+            <li><a href="#/objetivos" data-slide="1">Objetivos</a></li>
+            <li><a href="#/vision-general" data-slide="2">Visión General</a></li>
+            <li><a href="#/ciclo-peticion" data-slide="3">Ciclo de Petición</a></li>
+            <li><a href="#/frontend" data-slide="4">Frontend</a></li>
+            <li><a href="#/backend-routing" data-slide="5">Backend: Routing</a></li>
+            <li><a href="#/servicios" data-slide="6">Servicios</a></li>
+            <li><a href="#/acceso-datos" data-slide="7">Acceso a Datos</a></li>
+            <li><a href="#/middlewares" data-slide="8">Middlewares</a></li>
+            <li><a href="#/contratos-api" data-slide="9">Contratos API</a></li>
+            <li><a href="#/flujo-end-to-end" data-slide="10">Flujo End-to-End</a></li>
+            <li><a href="#/patrones" data-slide="11">Patrones</a></li>
+            <li><a href="#/desarrollo" data-slide="12">Desarrollo</a></li>
+            <li><a href="#/glosario" data-slide="13">Glosario</a></li>
+            <li><a href="#/preguntas" data-slide="14">Preguntas</a></li>
+        </ul>
+    </nav>
+
+    <!-- Botón para mostrar/ocultar índice -->
+    <button id="menu-toggle" class="menu-toggle" title="Mostrar/Ocultar Índice">☰</button>
+
+    <!-- Botón de modo oscuro -->
+    <button id="theme-toggle" class="theme-toggle" title="Cambiar Tema">🌙</button>
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- Contenedor principal de Reveal.js -->
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- SLIDE 1: PORTADA -->
+            <section id="portada" data-background-gradient="linear-gradient(45deg, #667eea 0%, #764ba2 100%)">
+                <div class="title-slide">
+                    <h1>Arquitectura de Desarrollo Web</h1>
+                    <h2>Frontend • Backend • Base de Datos</h2>
+                    <p class="subtitle">Guía completa del flujo end-to-end</p>
+                    <div class="author-info">
+                        <p><strong>Arquitecto de Software Senior</strong></p>
+                        <p>Presentación Interactiva • 2025</p>
+                    </div>
+                    <div class="navigation-hint">
+                        <p>Usa las flechas ← → o el índice lateral para navegar</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: OBJETIVOS Y METODOLOGÍA -->
+            <section id="objetivos">
+                <h2>🎯 ¿Qué Aprenderás y Cómo?</h2>
+                
+                <div class="learning-approach">
+                    <h3>🧠 Nuestro Enfoque de Aprendizaje</h3>
+                    <p>Esta presentación está diseñada para llevarte <strong>paso a paso</strong> desde los conceptos básicos hasta la implementación práctica. No asumimos conocimientos previos y explicamos cada concepto desde cero.</p>
+                    
+                    <div class="methodology-grid">
+                        <div class="method-card">
+                            <h4>📚 1. Explicación Conceptual</h4>
+                            <p>Primero explicamos <strong>QUÉ</strong> es cada concepto y <strong>POR QUÉ</strong> es importante</p>
+                            <div class="example">
+                                <em>Ejemplo: "¿Qué es una arquitectura en capas y por qué la necesitamos?"</em>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h4>🔍 2. Analogías del Mundo Real</h4>
+                            <p>Usamos comparaciones con situaciones cotidianas para hacer los conceptos más claros</p>
+                            <div class="example">
+                                <em>Ejemplo: "Una aplicación web es como un restaurante con diferentes áreas"</em>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h4>💻 3. Ejemplos Prácticos</h4>
+                            <p>Mostramos código real y explicamos línea por línea qué hace cada parte</p>
+                            <div class="example">
+                                <em>Ejemplo: "Este código maneja la autenticación, veamos cómo funciona"</em>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h4>🔄 4. Casos de Uso Reales</h4>
+                            <p>Aplicamos los conceptos a situaciones que encontrarás en proyectos reales</p>
+                            <div class="example">
+                                <em>Ejemplo: "Cómo manejar el registro de usuarios en una app de e-commerce"</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detailed-objectives">
+                    <h3>🎯 Objetivos Específicos de Aprendizaje</h3>
+                    <p>Al finalizar esta presentación, no solo sabrás <strong>cómo</strong> hacer las cosas, sino también <strong>por qué</strong> se hacen así:</p>
+                    
+                    <div class="objective-categories">
+                        <div class="objective-category">
+                            <h4>🏗️ Arquitectura y Diseño</h4>
+                            <ul>
+                                <li><strong>Entenderás</strong> por qué dividimos las aplicaciones en capas</li>
+                                <li><strong>Aprenderás</strong> a identificar qué responsabilidad va en cada capa</li>
+                                <li><strong>Sabrás</strong> cómo evitar el "código espagueti" desde el inicio</li>
+                                <li><strong>Podrás</strong> diseñar aplicaciones que crezcan sin romperse</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="objective-category">
+                            <h4>🌐 Frontend Inteligente</h4>
+                            <ul>
+                                <li><strong>Comprenderás</strong> cómo organizar componentes de manera lógica</li>
+                                <li><strong>Dominarás</strong> el manejo de estado sin crear caos</li>
+                                <li><strong>Implementarás</strong> comunicación eficiente con el backend</li>
+                                <li><strong>Manejarás</strong> errores de forma que el usuario entienda qué pasó</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="objective-category">
+                            <h4>⚙️ Backend Robusto</h4>
+                            <ul>
+                                <li><strong>Entenderás</strong> la diferencia entre Controllers, Services y Repositories</li>
+                                <li><strong>Aprenderás</strong> a validar datos sin repetir código</li>
+                                <li><strong>Implementarás</strong> autenticación segura paso a paso</li>
+                                <li><strong>Crearás</strong> APIs que otros desarrolladores puedan usar fácilmente</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="objective-category">
+                            <h4>🗄️ Datos y Persistencia</h4>
+                            <ul>
+                                <li><strong>Comprenderás</strong> cuándo usar base de datos relacionales vs NoSQL</li>
+                                <li><strong>Aprenderás</strong> a diseñar esquemas que no se rompan con el tiempo</li>
+                                <li><strong>Implementarás</strong> cache para mejorar performance</li>
+                                <li><strong>Manejarás</strong> migraciones de datos sin perder información</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="target-audience">
+                    <h3>👥 ¿Es Esta Presentación Para Ti?</h3>
+                    <div class="audience-check">
+                        <div class="perfect-fit">
+                            <h4>✅ Perfecto si eres:</h4>
+                            <ul>
+                                <li><strong>Desarrollador junior</strong> que quiere entender el "panorama completo"</li>
+                                <li><strong>Estudiante</strong> que ha visto código pero no entiende cómo se conecta todo</li>
+                                <li><strong>Desarrollador autodidacta</strong> que quiere llenar vacíos conceptuales</li>
+                                <li><strong>Desarrollador mid-level</strong> que quiere formalizar sus conocimientos</li>
+                                <li><strong>Cualquier persona</strong> que quiera entender cómo funcionan las apps web modernas</li>
+                            </ul>
+                        </div>
+                        <div class="prerequisites">
+                            <h4>📋 Lo Único que Necesitas Saber:</h4>
+                            <ul>
+                                <li>Conceptos básicos de programación (variables, funciones, objetos)</li>
+                                <li>Haber visto HTML, CSS y JavaScript básico</li>
+                                <li>Saber qué es una base de datos (no necesitas ser experto)</li>
+                                <li>Curiosidad por entender cómo funcionan las cosas 🤔</li>
+                            </ul>
+                            <p><strong>¡No necesitas ser experto en nada!</strong> Explicaremos todo desde cero.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-guide">
+                    <h3>🧭 Cómo Navegar Esta Presentación</h3>
+                    <div class="navigation-tips">
+                        <div class="tip-card">
+                            <h4>⌨️ Controles de Teclado</h4>
+                            <div class="keyboard-shortcuts">
+                                <div class="shortcut">
+                                    <span class="key">←</span><span class="key">→</span>
+                                    <span>Navegar entre slides</span>
+                                </div>
+                                <div class="shortcut">
+                                    <span class="key">M</span>
+                                    <span>Abrir menú lateral (muy útil para saltar secciones)</span>
+                                </div>
+                                <div class="shortcut">
+                                    <span class="key">T</span>
+                                    <span>Cambiar entre tema claro y oscuro</span>
+                                </div>
+                                <div class="shortcut">
+                                    <span class="key">O</span>
+                                    <span>Vista general de todas las slides</span>
+                                </div>
+                                <div class="shortcut">
+                                    <span class="key">H</span>
+                                    <span>Ayuda completa con todos los controles</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <h4>📖 Cómo Leer Cada Slide</h4>
+                            <ol>
+                                <li><strong>Lee la explicación conceptual</strong> antes de ver el código</li>
+                                <li><strong>Entiende el "por qué"</strong> antes del "cómo"</li>
+                                <li><strong>Usa el scroll</strong> si hay contenido que no ves</li>
+                                <li><strong>Tómate tu tiempo</strong> - no hay prisa</li>
+                                <li><strong>Vuelve atrás</strong> si algo no quedó claro</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <h4>🎯 Elementos Especiales</h4>
+                            <ul>
+                                <li><strong>💡 Consejos:</strong> Tips prácticos basados en experiencia real</li>
+                                <li><strong>⚠️ Advertencias:</strong> Errores comunes que debes evitar</li>
+                                <li><strong>🔍 Ejemplos:</strong> Código comentado línea por línea</li>
+                                <li><strong>✅ Checklists:</strong> Verificaciones para asegurar que lo hiciste bien</li>
+                                <li><strong>❓ Preguntas:</strong> Para reflexionar y consolidar el aprendizaje</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: VISIÓN GENERAL -->
+            <section id="vision-general">
+                <h2>🏗️ Visión General de la Arquitectura</h2>
+                <div class="architecture-overview">
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "Cliente"
+                                Browser[🌐 Navegador]
+                                SPA[📱 SPA/React/Vue]
+                                Mobile[📱 App Móvil]
+                            end
+                            
+                            subgraph "Frontend Layer"
+                                Router[🔀 Router Cliente]
+                                State[📊 Estado Global]
+                                API_Client[🔌 API Client]
+                            end
+                            
+                            subgraph "Backend Layer"
+                                LB[⚖️ Load Balancer]
+                                API[🚀 API Server]
+                                Auth[🔐 Auth Service]
+                                BG[⚙️ Background Jobs]
+                            end
+                            
+                            subgraph "Business Layer"
+                                Controllers[🎮 Controllers]
+                                Services[⚡ Services]
+                                Validators[✅ Validators]
+                            end
+                            
+                            subgraph "Data Layer"
+                                Repos[📚 Repositories]
+                                ORM[🗃️ ORM/Prisma]
+                                Cache[⚡ Redis Cache]
+                                DB[(🗄️ PostgreSQL)]
+                            end
+                            
+                            subgraph "External"
+                                CDN[☁️ CDN]
+                                Email[📧 Email Service]
+                                Storage[📦 File Storage]
+                            end
+                            
+                            Browser --> Router
+                            SPA --> Router
+                            Mobile --> API_Client
+                            Router --> API_Client
+                            API_Client --> LB
+                            LB --> API
+                            API --> Auth
+                            API --> Controllers
+                            Controllers --> Services
+                            Services --> Validators
+                            Services --> Repos
+                            Repos --> ORM
+                            ORM --> DB
+                            Services --> Cache
+                            API --> BG
+                            BG --> Email
+                            API --> Storage
+                            Browser --> CDN
+                    </div>
+                </div>
+                <div class="layer-responsibilities">
+                    <h3>📋 Responsabilidades por Capa</h3>
+                    <div class="responsibility-grid">
+                        <div class="responsibility-item">
+                            <h4>Cliente</h4>
+                            <p>Interfaz de usuario, experiencia, interacciones</p>
+                        </div>
+                        <div class="responsibility-item">
+                            <h4>Frontend</h4>
+                            <p>Routing, estado, comunicación con API</p>
+                        </div>
+                        <div class="responsibility-item">
+                            <h4>Backend</h4>
+                            <p>Lógica de negocio, autenticación, orquestación</p>
+                        </div>
+                        <div class="responsibility-item">
+                            <h4>Datos</h4>
+                            <p>Persistencia, consultas, integridad, cache</p>
+                        </div>
+                        <div class="responsibility-item">
+                            <h4>Externos</h4>
+                            <p>Servicios de terceros, almacenamiento, CDN</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: CICLO DE VIDA DE UNA PETICIÓN -->
+            <section id="ciclo-peticion">
+                <h2>🔄 Ciclo de Vida de una Petición</h2>
+                <div class="request-lifecycle">
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant U as 👤 Usuario
+                            participant B as 🌐 Browser
+                            participant R as 🛣️ Router
+                            participant C as 🧩 Component
+                            participant A as 🔌 API Client
+                            participant G as 🚪 Gateway
+                            participant M as 🛡️ Middleware
+                            participant Ctrl as 🎮 Controller
+                            participant S as ⚙️ Service
+                            participant Repo as 📚 Repository
+                            participant DB as 🗄️ Database
+                            
+                            U->>B: 1. Interacción (click, form)
+                            B->>R: 2. Navegación/Acción
+                            R->>C: 3. Renderizar componente
+                            C->>A: 4. Llamada API
+                            A->>G: 5. HTTP Request
+                            G->>M: 6. Middlewares (auth, validation)
+                            M->>Ctrl: 7. Controller
+                            Ctrl->>S: 8. Service (lógica negocio)
+                            S->>Repo: 9. Repository
+                            Repo->>DB: 10. Query SQL
+                            DB-->>Repo: 11. Resultados
+                            Repo-->>S: 12. Entidades
+                            S-->>Ctrl: 13. DTOs
+                            Ctrl-->>M: 14. Response
+                            M-->>G: 15. Middlewares (logging, cors)
+                            G-->>A: 16. HTTP Response
+                            A-->>C: 17. Datos
+                            C-->>R: 18. Actualizar estado
+                            R-->>B: 19. Re-render
+                            B-->>U: 20. UI actualizada
+                    </div>
+                </div>
+                <div class="error-states">
+                    <h3>⚠️ Estados de Error Comunes</h3>
+                    <div class="error-grid">
+                        <div class="error-item">
+                            <strong>Frontend:</strong> Network error, timeout, parsing error
+                        </div>
+                        <div class="error-item">
+                            <strong>Gateway:</strong> 401 Unauthorized, 403 Forbidden, 429 Rate limit
+                        </div>
+                        <div class="error-item">
+                            <strong>Controller:</strong> 400 Bad request, 422 Validation error
+                        </div>
+                        <div class="error-item">
+                            <strong>Service:</strong> Business logic error, external API error
+                        </div>
+                        <div class="error-item">
+                            <strong>Repository:</strong> Connection error, constraint violation
+                        </div>
+                        <div class="error-item">
+                            <strong>Database:</strong> Timeout, deadlock, storage full
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: FRONTEND -->
+            <section id="frontend">
+                <h2>🎨 Frontend: Arquitectura y Routing</h2>
+                <div class="frontend-section">
+                    <div class="two-columns">
+                        <div class="column">
+                            <h3>Routing SPA vs Multi-página</h3>
+                            <pre><code class="javascript">
+// React Router - SPA
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { PrivateRoute } from './components/PrivateRoute';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Rutas públicas */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        
+        {/* Rutas privadas */}
+        <Route path="/dashboard" element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        } />
+        
+        <Route path="/users" element={
+          <PrivateRoute requiredRole="admin">
+            <UserList />
+          </PrivateRoute>
+        } />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+                            </code></pre>
+                            
+                            <h3>Guarda de Rutas</h3>
+                            <pre><code class="javascript">
+// components/PrivateRoute.jsx
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
+
+export function PrivateRoute({ children, requiredRole }) {
+  const { user, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  if (requiredRole && !user.roles.includes(requiredRole)) {
+    return <Navigate to="/unauthorized" replace />;
+  }
+  
+  return children;
+}
+                            </code></pre>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>API Client Pattern</h3>
+                            <pre><code class="javascript">
+// services/apiClient.js
+class ApiClient {
+  constructor(baseURL) {
+    this.baseURL = baseURL;
+    this.token = localStorage.getItem('token');
+  }
+  
+  async request(endpoint, options = {}) {
+    const url = `${this.baseURL}${endpoint}`;
+    const config = {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { 
+          'Authorization': `Bearer ${this.token}` 
+        }),
+        ...options.headers,
+      },
+      ...options,
+    };
+    
+    try {
+      const response = await fetch(url, config);
+      
+      if (response.status === 401) {
+        this.handleUnauthorized();
+        throw new Error('Unauthorized');
+      }
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+      }
+      
+      return await response.json();
+    } catch (error) {
+      console.error('API Request failed:', error);
+      throw error;
+    }
+  }
+  
+  async get(endpoint) {
+    return this.request(endpoint);
+  }
+  
+  async post(endpoint, data) {
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+  
+  handleUnauthorized() {
+    localStorage.removeItem('token');
+    window.location.href = '/login';
+  }
+}
+
+export const apiClient = new ApiClient('/api');
+                            </code></pre>
+                            
+                            <h3>Manejo de Estados de Carga</h3>
+                            <pre><code class="javascript">
+// hooks/useApiData.js
+import { useState, useEffect } from 'react';
+
+export function useApiData(endpoint) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        setLoading(true);
+        setError(null);
+        const result = await apiClient.get(endpoint);
+        setData(result.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    
+    fetchData();
+  }, [endpoint]);
+  
+  return { data, loading, error };
+}
+                            </code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>✅ Checklist Frontend</h3>
+                        <ul class="checklist-items">
+                            <li>Implementar rutas públicas y privadas</li>
+                            <li>Configurar guardas de autenticación y autorización</li>
+                            <li>Manejar estados de carga, error y éxito</li>
+                            <li>Implementar retry automático con backoff</li>
+                            <li>Centralizar manejo de tokens y autenticación</li>
+                            <li>Optimizar performance con lazy loading</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: BACKEND ROUTING -->
+            <section id="backend-routing">
+                <h2>🛣️ Backend: Routing y Controllers</h2>
+                <div class="backend-routing-section">
+                    <div class="concept-explanation">
+                        <h3>📖 Convenciones REST</h3>
+                        <div class="rest-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Método</th>
+                                        <th>Ruta</th>
+                                        <th>Acción</th>
+                                        <th>Respuesta</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>GET</td>
+                                        <td>/api/v1/users</td>
+                                        <td>Listar usuarios</td>
+                                        <td>200 + Array</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GET</td>
+                                        <td>/api/v1/users/:id</td>
+                                        <td>Obtener usuario</td>
+                                        <td>200 + Object</td>
+                                    </tr>
+                                    <tr>
+                                        <td>POST</td>
+                                        <td>/api/v1/users</td>
+                                        <td>Crear usuario</td>
+                                        <td>201 + Object</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PUT</td>
+                                        <td>/api/v1/users/:id</td>
+                                        <td>Actualizar completo</td>
+                                        <td>200 + Object</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PATCH</td>
+                                        <td>/api/v1/users/:id</td>
+                                        <td>Actualizar parcial</td>
+                                        <td>200 + Object</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DELETE</td>
+                                        <td>/api/v1/users/:id</td>
+                                        <td>Eliminar usuario</td>
+                                        <td>204</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h3>💻 Ejemplo: Controller como Orquestador</h3>
+                        <pre><code class="javascript">
+// userController.js - Controller responsable de orquestación
+import { userService } from '../services/userService.js'
+import { validateRequest } from '../middlewares/validation.js'
+import { createUserSchema, updateUserSchema } from '../schemas/userSchemas.js'
+
+export class UserController {
+  
+  // GET /api/v1/users?page=1&limit=10&role=admin
+  async getUsers(req, res, next) {
+    try {
+      const { page = 1, limit = 10, role, search } = req.query
+      
+      const filters = {
+        ...(role && { role }),
+        ...(search && { search })
+      }
+      
+      const result = await userService.getUsers({
+        page: parseInt(page),
+        limit: parseInt(limit),
+        filters
+      })
+      
+      res.status(200).json({
+        success: true,
+        data: result.users,
+        pagination: {
+          page: result.page,
+          limit: result.limit,
+          total: result.total,
+          pages: result.pages
+        }
+      })
+    } catch (error) {
+      next(error) // Delegar al middleware de errores
+    }
+  }
+
+  // POST /api/v1/users
+  async createUser(req, res, next) {
+    try {
+      // Validación ya realizada por middleware
+      const userData = req.body
+      
+      const newUser = await userService.createUser(userData)
+      
+      res.status(201).json({
+        success: true,
+        data: newUser,
+        message: 'Usuario creado exitosamente'
+      })
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  // PUT /api/v1/users/:id
+  async updateUser(req, res, next) {
+    try {
+      const { id } = req.params
+      const updateData = req.body
+      
+      const updatedUser = await userService.updateUser(id, updateData)
+      
+      res.status(200).json({
+        success: true,
+        data: updatedUser,
+        message: 'Usuario actualizado exitosamente'
+      })
+    } catch (error) {
+      next(error)
+    }
+  }
+}
+
+// routes/userRoutes.js - Definición de rutas
+import express from 'express'
+import { UserController } from '../controllers/userController.js'
+import { authenticate, authorize } from '../middlewares/auth.js'
+import { validateRequest } from '../middlewares/validation.js'
+import { createUserSchema, updateUserSchema } from '../schemas/userSchemas.js'
+
+const router = express.Router()
+const userController = new UserController()
+
+router.get('/', 
+  authenticate, 
+  authorize(['admin']), 
+  userController.getUsers
+)
+
+router.post('/', 
+  authenticate, 
+  authorize(['admin']), 
+  validateRequest(createUserSchema),
+  userController.createUser
+)
+
+router.put('/:id', 
+  authenticate, 
+  authorize(['admin']), 
+  validateRequest(updateUserSchema),
+  userController.updateUser
+)
+
+export default router
+                        </code></pre>
+                    </div>
+
+                    <div class="checklist">
+                        <h3>✅ Checklist Backend Routing</h3>
+                        <ul class="checklist-items">
+                            <li>Convenciones REST respetadas</li>
+                            <li>Versionado de API implementado</li>
+                            <li>Paginación en endpoints de listado</li>
+                            <li>Filtros y ordenamiento disponibles</li>
+                            <li>Validación de parámetros y query strings</li>
+                            <li>Respuestas consistentes (success, data, message)</li>
+                            <li>Códigos HTTP apropiados</li>
+                            <li>Manejo de errores delegado a middleware</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: SERVICIOS -->
+            <section id="servicios">
+                <h2>⚡ Servicios y Lógica de Negocio</h2>
+                <div class="services-section">
+                    <div class="two-columns">
+                        <div class="column">
+                            <h3>Organización por Casos de Uso</h3>
+                            <pre><code class="javascript">
+// services/userService.js
+class UserService {
+  constructor(userRepository, emailService, logger) {
+    this.userRepository = userRepository;
+    this.emailService = emailService;
+    this.logger = logger;
+  }
+  
+  async createUser(userData) {
+    // Validaciones de dominio
+    await this.validateUserCreation(userData);
+    
+    // Transacción para operaciones atómicas
+    return await this.userRepository.transaction(async (trx) => {
+      // Crear usuario
+      const user = await this.userRepository.create({
+        ...userData,
+        password: await this.hashPassword(userData.password),
+        emailVerified: false,
+        createdAt: new Date()
+      }, trx);
+      
+      // Crear perfil asociado
+      await this.userRepository.createProfile({
+        userId: user.id,
+        firstName: userData.firstName,
+        lastName: userData.lastName
+      }, trx);
+      
+      // Enviar email de verificación (async)
+      this.emailService.sendVerificationEmail(user.email, user.id)
+        .catch(err => this.logger.error('Email failed', err));
+      
+      return this.mapToPublicUser(user);
+    });
+  }
+  
+  async validateUserCreation(userData) {
+    // Reglas de negocio
+    if (await this.userRepository.existsByEmail(userData.email)) {
+      throw new BusinessError('EMAIL_ALREADY_EXISTS', 
+        'El email ya está registrado');
+    }
+    
+    if (!this.isValidPassword(userData.password)) {
+      throw new ValidationError('WEAK_PASSWORD', 
+        'La contraseña debe tener al menos 8 caracteres');
+    }
+  }
+  
+  async getUsersWithFilters(filters) {
+    // Aplicar reglas de negocio para filtros
+    const sanitizedFilters = this.sanitizeFilters(filters);
+    
+    // Delegar consulta al repositorio
+    const result = await this.userRepository.findMany(sanitizedFilters);
+    
+    // Mapear a DTOs públicos
+    return {
+      users: result.users.map(user => this.mapToPublicUser(user)),
+      total: result.total,
+      page: filters.page,
+      limit: filters.limit,
+      hasNext: (filters.page * filters.limit) < result.total,
+      hasPrev: filters.page > 1
+    };
+  }
+  
+  mapToPublicUser(user) {
+    return {
+      id: user.id,
+      email: user.email,
+      profile: user.profile,
+      role: user.role,
+      createdAt: user.createdAt,
+      // Nunca exponer password o tokens
+    };
+  }
+}
+                            </code></pre>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>Manejo de Errores de Dominio</h3>
+                            <pre><code class="javascript">
+// errors/BusinessError.js
+class BusinessError extends Error {
+  constructor(code, message, details = null) {
+    super(message);
+    this.name = 'BusinessError';
+    this.code = code;
+    this.details = details;
+    this.statusCode = 422;
+  }
+}
+
+class ValidationError extends BusinessError {
+  constructor(code, message, field = null) {
+    super(code, message);
+    this.name = 'ValidationError';
+    this.field = field;
+    this.statusCode = 400;
+  }
+}
+
+// services/orderService.js
+class OrderService {
+  async processOrder(orderData, userId) {
+    // Validar invariantes de negocio
+    await this.validateOrderInvariants(orderData, userId);
+    
+    return await this.orderRepository.transaction(async (trx) => {
+      // Crear orden
+      const order = await this.orderRepository.create({
+        userId,
+        items: orderData.items,
+        status: 'PENDING',
+        total: this.calculateTotal(orderData.items)
+      }, trx);
+      
+      // Reducir stock (operación crítica)
+      for (const item of orderData.items) {
+        const updated = await this.productRepository.reduceStock(
+          item.productId, 
+          item.quantity, 
+          trx
+        );
+        
+        if (!updated) {
+          throw new BusinessError('INSUFFICIENT_STOCK', 
+            `Stock insuficiente para producto ${item.productId}`);
+        }
+      }
+      
+      // Procesar pago
+      const payment = await this.paymentService.processPayment({
+        orderId: order.id,
+        amount: order.total,
+        paymentMethod: orderData.paymentMethod
+      });
+      
+      if (!payment.success) {
+        throw new BusinessError('PAYMENT_FAILED', 
+          'Error al procesar el pago');
+      }
+      
+      // Actualizar estado
+      await this.orderRepository.updateStatus(
+        order.id, 
+        'CONFIRMED', 
+        trx
+      );
+      
+      return order;
+    });
+  }
+}
+                            </code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>✅ Checklist Servicios</h3>
+                        <ul class="checklist-items">
+                            <li>Separar lógica de negocio de controladores</li>
+                            <li>Implementar transacciones para operaciones atómicas</li>
+                            <li>Validar invariantes de dominio</li>
+                            <li>Manejar errores específicos del negocio</li>
+                            <li>Organizar servicios por contextos acotados</li>
+                            <li>Mapear entidades a DTOs públicos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: ACCESO A DATOS -->
+            <section id="acceso-datos">
+                <h2>📚 Acceso a Datos: Repositorios y ORM</h2>
+                <div class="data-access-section">
+                    <div class="two-columns">
+                        <div class="column">
+                            <h3>Patrón Repository</h3>
+                            <pre><code class="javascript">
+// repositories/userRepository.js
+class UserRepository {
+  constructor(prisma) {
+    this.prisma = prisma;
+  }
+  
+  async findById(id) {
+    return await this.prisma.user.findUnique({
+      where: { id },
+      include: {
+        profile: true,
+        roles: true
+      }
+    });
+  }
+  
+  async findMany(filters) {
+    const { page = 1, limit = 10, search, role } = filters;
+    const skip = (page - 1) * limit;
+    
+    const where = {
+      ...(search && {
+        OR: [
+          { email: { contains: search, mode: 'insensitive' } },
+          { profile: { 
+            firstName: { contains: search, mode: 'insensitive' } 
+          }},
+          { profile: { 
+            lastName: { contains: search, mode: 'insensitive' } 
+          }}
+        ]
+      }),
+      ...(role && { role })
+    };
+    
+    const [users, total] = await Promise.all([
+      this.prisma.user.findMany({
+        where,
+        include: {
+          profile: true,
+          _count: { select: { orders: true } }
+        },
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' }
+      }),
+      this.prisma.user.count({ where })
+    ]);
+    
+    return { users, total };
+  }
+  
+  async create(userData, transaction = null) {
+    const client = transaction || this.prisma;
+    
+    return await client.user.create({
+      data: userData,
+      include: {
+        profile: true
+      }
+    });
+  }
+  
+  async existsByEmail(email) {
+    const count = await this.prisma.user.count({
+      where: { email }
+    });
+    return count > 0;
+  }
+  
+  async transaction(callback) {
+    return await this.prisma.$transaction(callback);
+  }
+}
+                            </code></pre>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>Optimización de Consultas</h3>
+                            <pre><code class="javascript">
+// Evitar N+1 queries
+async getUsersWithOrders() {
+  return await this.prisma.user.findMany({
+    include: {
+      orders: {
+        include: {
+          items: {
+            include: {
+              product: true
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// Paginación con cursor (mejor performance)
+async getUsersPaginated(cursor, limit = 10) {
+  return await this.prisma.user.findMany({
+    take: limit,
+    ...(cursor && {
+      skip: 1,
+      cursor: { id: cursor }
+    }),
+    orderBy: { id: 'asc' }
+  });
+}
+
+// Agregaciones eficientes
+async getUserStats() {
+  return await this.prisma.user.aggregate({
+    _count: { id: true },
+    _avg: { age: true },
+    where: {
+      isActive: true
+    }
+  });
+}
+                            </code></pre>
+                            
+                            <h3>Prisma Schema</h3>
+                            <pre><code class="prisma">
+// schema.prisma
+model User {
+  id            Int       @id @default(autoincrement())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  role          Role      @default(USER)
+  emailVerified Boolean   @default(false) @map("email_verified")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  profile       Profile?
+  orders        Order[]
+  sessions      Session[]
+  
+  @@map("users")
+  @@index([email])
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Profile {
+  id        Int    @id @default(autoincrement())
+  userId    Int    @unique @map("user_id")
+  firstName String @map("first_name")
+  lastName  String @map("last_name")
+  avatar    String?
+  bio       String?
+  
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("profiles")
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+                            </code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>✅ Checklist Acceso a Datos</h3>
+                        <ul class="checklist-items">
+                            <li>Implementar patrón Repository para abstracción</li>
+                            <li>Optimizar consultas y evitar N+1 queries</li>
+                            <li>Usar índices apropiados en base de datos</li>
+                            <li>Implementar paginación eficiente</li>
+                            <li>Manejar transacciones correctamente</li>
+                            <li>Mantener migraciones versionadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: MIDDLEWARES -->
+            <section id="middlewares">
+                <h2>🛡️ Middlewares y Cross-cutting Concerns</h2>
+                <div class="middlewares-section">
+                    <div class="two-columns">
+                        <div class="column">
+                            <h3>Autenticación JWT</h3>
+                            <pre><code class="javascript">
+// middlewares/auth.js
+const jwt = require('jsonwebtoken');
+
+const authenticateToken = async (req, res, next) => {
+  try {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+    
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: 'Token de acceso requerido'
+      });
+    }
+    
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    
+    // Verificar que el usuario aún existe
+    const user = await userRepository.findById(decoded.userId);
+    if (!user || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: 'Usuario no válido'
+      });
+    }
+    
+    req.user = user;
+    next();
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Token expirado'
+      });
+    }
+    
+    return res.status(403).json({
+      success: false,
+      message: 'Token inválido'
+    });
+  }
+};
+
+// Autorización por roles
+const requireRole = (roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Autenticación requerida'
+      });
+    }
+    
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Permisos insuficientes'
+      });
+    }
+    
+    next();
+  };
+};
+
+module.exports = { authenticateToken, requireRole };
+                            </code></pre>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>Validación con Zod</h3>
+                            <pre><code class="javascript">
+// middlewares/validation.js
+const { z } = require('zod');
+
+const createUserSchema = z.object({
+  email: z.string().email('Email inválido'),
+  password: z.string()
+    .min(8, 'Mínimo 8 caracteres')
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, 
+      'Debe contener mayúscula, minúscula y número'),
+  firstName: z.string()
+    .min(2, 'Mínimo 2 caracteres')
+    .max(50, 'Máximo 50 caracteres'),
+  lastName: z.string()
+    .min(2, 'Mínimo 2 caracteres')
+    .max(50, 'Máximo 50 caracteres'),
+  role: z.enum(['USER', 'ADMIN']).optional()
+});
+
+const validate = (schema) => {
+  return (req, res, next) => {
+    try {
+      const validated = schema.parse(req.body);
+      req.validatedData = validated;
+      next();
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          success: false,
+          message: 'Datos de entrada inválidos',
+          errors: error.errors.map(err => ({
+            field: err.path.join('.'),
+            message: err.message
+          }))
+        });
+      }
+      next(error);
+    }
+  };
+};
+
+module.exports = { validate, createUserSchema };
+                            </code></pre>
+                            
+                            <h3>Rate Limiting</h3>
+                            <pre><code class="javascript">
+// middlewares/rateLimiter.js
+const rateLimit = require('express-rate-limit');
+const RedisStore = require('rate-limit-redis');
+const Redis = require('ioredis');
+
+const redis = new Redis(process.env.REDIS_URL);
+
+const createRateLimiter = (options) => {
+  return rateLimit({
+    store: new RedisStore({
+      sendCommand: (...args) => redis.call(...args),
+    }),
+    windowMs: options.windowMs || 15 * 60 * 1000, // 15 min
+    max: options.max || 100,
+    message: {
+      success: false,
+      message: 'Demasiadas peticiones, intenta más tarde'
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+};
+
+// Diferentes límites por endpoint
+const authLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000, // 15 minutos
+  max: 5 // 5 intentos de login por IP
+});
+
+const apiLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 100 // 100 requests por IP
+});
+
+module.exports = { authLimiter, apiLimiter };
+                            </code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>✅ Checklist Middlewares</h3>
+                        <ul class="checklist-items">
+                            <li>Implementar autenticación JWT robusta</li>
+                            <li>Configurar autorización por roles</li>
+                            <li>Validar entrada con esquemas tipados</li>
+                            <li>Aplicar rate limiting por endpoint</li>
+                            <li>Configurar headers de seguridad</li>
+                            <li>Implementar logging estructurado</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: CONTRATOS DE API -->
+             <section id="contratos-api">
+                 <h2>📋 Contratos de API</h2>
+                 <div class="api-contracts-section">
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>Especificación OpenAPI</h3>
+                             <pre><code class="yaml">
+# openapi.yaml
+openapi: 3.0.3
+info:
+  title: API de Gestión de Usuarios
+  version: 1.0.0
+  description: API para gestión de usuarios y autenticación
+  contact:
+    name: Equipo de Desarrollo
+    email: dev@example.com
+
+servers:
+  - url: https://api.example.com/v1
+    description: Servidor de producción
+  - url: https://staging-api.example.com/v1
+    description: Servidor de staging
+
+paths:
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      tags: [Autenticación]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "user@example.com"
+                password:
+                  type: string
+                  minLength: 8
+                  example: "password123"
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: "eyJhbGciOiJIUzI1NiIs..."
+                      user:
+                        $ref: '#/components/schemas/User'
+                      expiresIn:
+                        type: integer
+                        example: 3600
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /users:
+    get:
+      summary: Listar usuarios
+      tags: [Usuarios]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [USER, ADMIN, MODERATOR]
+      responses:
+        '200':
+          description: Lista de usuarios
+          headers:
+            X-Total-Count:
+              schema:
+                type: integer
+              description: Total de usuarios
+            ETag:
+              schema:
+                type: string
+              description: ETag para cache
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      users:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/User'
+                      pagination:
+                        $ref: '#/components/schemas/Pagination'
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          format: email
+          example: "user@example.com"
+        role:
+          type: string
+          enum: [USER, ADMIN, MODERATOR]
+          example: "USER"
+        profile:
+          $ref: '#/components/schemas/Profile'
+        createdAt:
+          type: string
+          format: date-time
+          example: "2023-01-01T00:00:00Z"
+        
+    Profile:
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: "Juan"
+        lastName:
+          type: string
+          example: "Pérez"
+        avatar:
+          type: string
+          format: uri
+          example: "https://example.com/avatar.jpg"
+          
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+        total:
+          type: integer
+          example: 100
+        hasNext:
+          type: boolean
+          example: true
+        hasPrev:
+          type: boolean
+          example: false
+
+  responses:
+    Unauthorized:
+      description: No autorizado
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              message:
+                type: string
+                example: "Token de acceso requerido"
+                
+    ValidationError:
+      description: Error de validación
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              message:
+                type: string
+                example: "Datos de entrada inválidos"
+              errors:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field:
+                      type: string
+                      example: "email"
+                    message:
+                      type: string
+                      example: "Email inválido"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+                             </code></pre>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Versionado y Deprecación</h3>
+                             <pre><code class="javascript">
+// Estrategias de versionado
+// 1. URL Path Versioning (recomendado)
+app.use('/api/v1', v1Routes);
+app.use('/api/v2', v2Routes);
+
+// 2. Header Versioning
+app.use((req, res, next) => {
+  const version = req.headers['api-version'] || 'v1';
+  req.apiVersion = version;
+  next();
+});
+
+// 3. Query Parameter Versioning
+// GET /api/users?version=v2
+
+// Manejo de deprecación
+const deprecationMiddleware = (version, deprecatedIn, removedIn) => {
+  return (req, res, next) => {
+    res.set({
+      'Deprecation': 'true',
+      'Sunset': removedIn,
+      'Link': `</api/${version}/docs>; rel="successor-version"`
+    });
+    
+    logger.warn('Deprecated API usage', {
+      endpoint: req.path,
+      version: version,
+      userAgent: req.get('User-Agent'),
+      ip: req.ip
+    });
+    
+    next();
+  };
+};
+
+// Aplicar deprecación
+app.use('/api/v1', 
+  deprecationMiddleware('v1', '2024-01-01', '2024-06-01'),
+  v1Routes
+);
+                             </code></pre>
+                             
+                             <h3>Cache y ETags</h3>
+                             <pre><code class="javascript">
+// middlewares/cache.js
+const generateETag = (data) => {
+  const crypto = require('crypto');
+  return crypto
+    .createHash('md5')
+    .update(JSON.stringify(data))
+    .digest('hex');
+};
+
+const cacheMiddleware = (ttl = 300) => {
+  return (req, res, next) => {
+    const originalSend = res.send;
+    
+    res.send = function(data) {
+      if (res.statusCode === 200 && req.method === 'GET') {
+        const etag = generateETag(data);
+        
+        res.set({
+          'ETag': `"${etag}"`,
+          'Cache-Control': `public, max-age=${ttl}`,
+          'Last-Modified': new Date().toUTCString()
+        });
+        
+        // Verificar If-None-Match
+        if (req.headers['if-none-match'] === `"${etag}"`) {
+          return res.status(304).end();
+        }
+      }
+      
+      originalSend.call(this, data);
+    };
+    
+    next();
+  };
+};
+
+// Uso en rutas
+router.get('/users', 
+  cacheMiddleware(600), // 10 minutos
+  userController.getUsers
+);
+                             </code></pre>
+                             
+                             <h3>Códigos de Estado HTTP</h3>
+                             <div class="http-codes-table">
+                               <table>
+                                 <thead>
+                                   <tr>
+                                     <th>Código</th>
+                                     <th>Significado</th>
+                                     <th>Cuándo usar</th>
+                                   </tr>
+                                 </thead>
+                                 <tbody>
+                                   <tr>
+                                     <td>200</td>
+                                     <td>OK</td>
+                                     <td>Operación exitosa</td>
+                                   </tr>
+                                   <tr>
+                                     <td>201</td>
+                                     <td>Created</td>
+                                     <td>Recurso creado</td>
+                                   </tr>
+                                   <tr>
+                                     <td>204</td>
+                                     <td>No Content</td>
+                                     <td>Eliminación exitosa</td>
+                                   </tr>
+                                   <tr>
+                                     <td>304</td>
+                                     <td>Not Modified</td>
+                                     <td>Cache válido</td>
+                                   </tr>
+                                   <tr>
+                                     <td>400</td>
+                                     <td>Bad Request</td>
+                                     <td>Error de sintaxis</td>
+                                   </tr>
+                                   <tr>
+                                     <td>401</td>
+                                     <td>Unauthorized</td>
+                                     <td>No autenticado</td>
+                                   </tr>
+                                   <tr>
+                                     <td>403</td>
+                                     <td>Forbidden</td>
+                                     <td>Sin permisos</td>
+                                   </tr>
+                                   <tr>
+                                     <td>404</td>
+                                     <td>Not Found</td>
+                                     <td>Recurso no existe</td>
+                                   </tr>
+                                   <tr>
+                                     <td>422</td>
+                                     <td>Unprocessable Entity</td>
+                                     <td>Error de validación</td>
+                                   </tr>
+                                   <tr>
+                                     <td>429</td>
+                                     <td>Too Many Requests</td>
+                                     <td>Rate limit excedido</td>
+                                   </tr>
+                                   <tr>
+                                     <td>500</td>
+                                     <td>Internal Server Error</td>
+                                     <td>Error del servidor</td>
+                                   </tr>
+                                 </tbody>
+                               </table>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <div class="checklist">
+                         <h3>✅ Checklist Contratos API</h3>
+                         <ul class="checklist-items">
+                             <li>Documentar API con OpenAPI/Swagger</li>
+                             <li>Definir esquemas de request/response</li>
+                             <li>Implementar versionado consistente</li>
+                             <li>Manejar deprecación apropiadamente</li>
+                             <li>Usar códigos HTTP correctos</li>
+                             <li>Implementar cache y ETags</li>
+                         </ul>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 11: FLUJO END-TO-END -->
+             <section id="flujo-end-to-end">
+                 <h2>🔄 Flujo End-to-End Ejemplificado</h2>
+                 <div class="end-to-end-section">
+                     <h3>Diagrama de Secuencia: Registro → Login → CRUD</h3>
+                     <div class="mermaid">
+sequenceDiagram
+    participant U as Usuario
+    participant F as Frontend
+    participant R as Router
+    participant M as Middlewares
+    participant C as Controller
+    participant S as Service
+    participant Repo as Repository
+    participant DB as Database
+    participant Email as Email Service
+
+    Note over U,Email: 1. REGISTRO DE USUARIO
+    U->>F: Completa formulario registro
+    F->>F: Validación frontend
+    F->>R: POST /api/v1/auth/register
+    R->>M: Rate limiting
+    M->>M: Validación Zod
+    M->>C: userController.register()
+    C->>S: userService.createUser()
+    S->>S: Validar reglas negocio
+    S->>Repo: userRepository.transaction()
+    Repo->>DB: BEGIN TRANSACTION
+    Repo->>DB: INSERT INTO users
+    Repo->>DB: INSERT INTO profiles
+    Repo->>DB: COMMIT
+    S->>Email: Enviar email verificación
+    S-->>C: Usuario creado
+    C-->>F: 201 Created + user data
+    F->>F: Mostrar mensaje éxito
+
+    Note over U,Email: 2. LOGIN
+    U->>F: Ingresa credenciales
+    F->>R: POST /api/v1/auth/login
+    R->>M: Rate limiting (5/15min)
+    M->>M: Validación credentials
+    M->>C: authController.login()
+    C->>S: authService.authenticate()
+    S->>Repo: userRepository.findByEmail()
+    Repo->>DB: SELECT * FROM users WHERE email
+    DB-->>Repo: User data
+    S->>S: Verificar password hash
+    S->>S: Generar JWT token
+    S-->>C: Token + user data
+    C-->>F: 200 OK + token
+    F->>F: Guardar token localStorage
+    F->>F: Redirect a dashboard
+
+    Note over U,Email: 3. ACCESO A RUTA PRIVADA
+    U->>F: Navega a /dashboard
+    F->>F: Verificar token local
+    F->>R: GET /api/v1/users?page=1&limit=10
+    R->>M: authenticateToken middleware
+    M->>M: Verificar JWT
+    M->>Repo: Verificar usuario activo
+    M->>M: requireRole(['ADMIN'])
+    M->>C: userController.getUsers()
+    C->>S: userService.getUsersWithFilters()
+    S->>Repo: userRepository.findMany()
+    Repo->>DB: SELECT con paginación
+    DB-->>Repo: Users + count
+    Repo-->>S: Resultado paginado
+    S->>S: Mapear a DTOs públicos
+    S-->>C: Users + metadata
+    C-->>F: 200 OK + users + pagination
+    F->>F: Renderizar tabla usuarios
+
+    Note over U,Email: 4. MANEJO DE ERRORES
+    U->>F: Token expira durante uso
+    F->>R: GET /api/v1/users
+    R->>M: authenticateToken middleware
+    M->>M: JWT expired
+    M-->>F: 401 Unauthorized
+    F->>F: Detectar 401
+    F->>F: Limpiar localStorage
+    F->>F: Redirect a login
+                     </div>
+                     
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>Estados y Transiciones</h3>
+                             <div class="state-table">
+                               <table>
+                                 <thead>
+                                   <tr>
+                                     <th>Estado</th>
+                                     <th>Descripción</th>
+                                     <th>Acciones Permitidas</th>
+                                     <th>Transiciones</th>
+                                   </tr>
+                                 </thead>
+                                 <tbody>
+                                   <tr>
+                                     <td>ANONYMOUS</td>
+                                     <td>Usuario no autenticado</td>
+                                     <td>Login, Registro</td>
+                                     <td>→ AUTHENTICATED</td>
+                                   </tr>
+                                   <tr>
+                                     <td>AUTHENTICATED</td>
+                                     <td>Usuario con token válido</td>
+                                     <td>CRUD básico, Logout</td>
+                                     <td>→ ANONYMOUS, → EXPIRED</td>
+                                   </tr>
+                                   <tr>
+                                     <td>EXPIRED</td>
+                                     <td>Token expirado</td>
+                                     <td>Refresh token, Login</td>
+                                     <td>→ AUTHENTICATED, → ANONYMOUS</td>
+                                   </tr>
+                                   <tr>
+                                     <td>ADMIN</td>
+                                     <td>Usuario con permisos admin</td>
+                                     <td>Gestión usuarios, Configuración</td>
+                                     <td>→ ANONYMOUS</td>
+                                   </tr>
+                                 </tbody>
+                               </table>
+                             </div>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Manejo de Errores por Capa</h3>
+                             <pre><code class="javascript">
+// Frontend - Error Interceptor
+apiClient.interceptors.response.use(
+  response => response,
+  error => {
+    const { status, data } = error.response || {};
+    
+    switch (status) {
+      case 401:
+        // Token expirado o inválido
+        authStore.logout();
+        router.push('/login');
+        toast.error('Sesión expirada');
+        break;
+        
+      case 403:
+        // Sin permisos
+        toast.error('No tienes permisos para esta acción');
+        break;
+        
+      case 404:
+        // Recurso no encontrado
+        toast.error('Recurso no encontrado');
+        break;
+        
+      case 422:
+        // Error de validación
+        if (data.errors) {
+          data.errors.forEach(err => {
+            toast.error(`${err.field}: ${err.message}`);
+          });
+        }
+        break;
+        
+      case 429:
+        // Rate limit
+        toast.error('Demasiadas peticiones, intenta más tarde');
+        break;
+        
+      case 500:
+        // Error del servidor
+        toast.error('Error interno del servidor');
+        logger.error('Server error', error);
+        break;
+        
+      default:
+        toast.error('Error inesperado');
+    }
+    
+    return Promise.reject(error);
+  }
+);
+
+// Backend - Error Handler Global
+app.use((error, req, res, next) => {
+  logger.error('Unhandled error', {
+    error: error.message,
+    stack: error.stack,
+    correlationId: req.correlationId,
+    url: req.url,
+    method: req.method,
+    userId: req.user?.id
+  });
+  
+  if (error instanceof BusinessError) {
+    return res.status(error.statusCode).json({
+      success: false,
+      message: error.message,
+      code: error.code,
+      details: error.details
+    });
+  }
+  
+  if (error instanceof ValidationError) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+      field: error.field
+    });
+  }
+  
+  // Error genérico
+  res.status(500).json({
+    success: false,
+    message: 'Error interno del servidor',
+    correlationId: req.correlationId
+  });
+});
+                             </code></pre>
+                         </div>
+                     </div>
+                     
+                     <div class="checklist">
+                         <h3>✅ Checklist Flujo End-to-End</h3>
+                         <ul class="checklist-items">
+                             <li>Documentar flujo completo con diagramas</li>
+                             <li>Definir estados y transiciones claras</li>
+                             <li>Implementar manejo de errores por capa</li>
+                             <li>Configurar logging con correlation IDs</li>
+                             <li>Validar en frontend y backend</li>
+                             <li>Manejar tokens y sesiones correctamente</li>
+                         </ul>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 12: PATRONES Y ANTI-PATRONES -->
+             <section id="patrones-antipatrones">
+                 <h2>⚖️ Patrones vs Anti-patrones</h2>
+                 <div class="patterns-section">
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>✅ Patrones Recomendados</h3>
+                             <div class="pattern-card good">
+                                 <h4>MVC vs Clean Architecture</h4>
+                                 <pre><code class="javascript">
+// ✅ Clean Architecture - Separación clara
+// Domain Layer
+class User {
+  constructor(email, password) {
+    this.email = email;
+    this.password = password;
+    this.validate();
+  }
+  
+  validate() {
+    if (!this.email.includes('@')) {
+      throw new Error('Email inválido');
+    }
+  }
+}
+
+// Application Layer (Use Cases)
+class CreateUserUseCase {
+  constructor(userRepository, emailService) {
+    this.userRepository = userRepository;
+    this.emailService = emailService;
+  }
+  
+  async execute(userData) {
+    const user = new User(userData.email, userData.password);
+    await this.userRepository.save(user);
+    await this.emailService.sendWelcome(user.email);
+    return user;
+  }
+}
+
+// Infrastructure Layer
+class UserController {
+  constructor(createUserUseCase) {
+    this.createUserUseCase = createUserUseCase;
+  }
+  
+  async create(req, res) {
+    try {
+      const user = await this.createUserUseCase.execute(req.body);
+      res.status(201).json({ success: true, data: user });
+    } catch (error) {
+      res.status(400).json({ success: false, message: error.message });
+    }
+  }
+}
+                                 </code></pre>
+                             </div>
+                             
+                             <div class="pattern-card good">
+                                 <h4>Validación en Capas</h4>
+                                 <pre><code class="javascript">
+// ✅ Frontend - Validación UX
+const validateForm = (data) => {
+  const errors = {};
+  
+  if (!data.email) errors.email = 'Email requerido';
+  if (!data.password || data.password.length < 8) {
+    errors.password = 'Mínimo 8 caracteres';
+  }
+  
+  return { isValid: Object.keys(errors).length === 0, errors };
+};
+
+// ✅ Backend - Validación de seguridad
+const userSchema = z.object({
+  email: z.string().email().max(255),
+  password: z.string().min(8).max(128)
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/),
+  firstName: z.string().min(2).max(50)
+});
+
+// ✅ Dominio - Validación de negocio
+class User {
+  constructor(data) {
+    this.validateBusinessRules(data);
+    // ...
+  }
+  
+  validateBusinessRules(data) {
+    if (this.isEmailBlacklisted(data.email)) {
+      throw new BusinessError('EMAIL_BLACKLISTED');
+    }
+  }
+}
+                                 </code></pre>
+                             </div>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>❌ Anti-patrones Comunes</h3>
+                             <div class="pattern-card bad">
+                                 <h4>Lógica en Controllers</h4>
+                                 <pre><code class="javascript">
+// ❌ Controller con lógica de negocio
+class UserController {
+  async create(req, res) {
+    // ❌ Validación en controller
+    if (!req.body.email || !req.body.password) {
+      return res.status(400).json({ error: 'Datos faltantes' });
+    }
+    
+    // ❌ Lógica de negocio en controller
+    if (req.body.password.length < 8) {
+      return res.status(400).json({ error: 'Password muy corta' });
+    }
+    
+    // ❌ Acceso directo a BD
+    const existingUser = await db.user.findOne({ 
+      email: req.body.email 
+    });
+    
+    if (existingUser) {
+      return res.status(409).json({ error: 'Usuario existe' });
+    }
+    
+    // ❌ Hash de password en controller
+    const hashedPassword = await bcrypt.hash(req.body.password, 10);
+    
+    // ❌ Múltiples responsabilidades
+    const user = await db.user.create({
+      email: req.body.email,
+      password: hashedPassword
+    });
+    
+    // ❌ Side effects en controller
+    await emailService.sendWelcome(user.email);
+    
+    res.status(201).json(user);
+  }
+}
+                                 </code></pre>
+                             </div>
+                             
+                             <div class="pattern-card bad">
+                                 <h4>Repositorios que Devuelven DTOs</h4>
+                                 <pre><code class="javascript">
+// ❌ Repository que conoce la presentación
+class UserRepository {
+  async findForAPI(id) {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+      include: { profile: true }
+    });
+    
+    // ❌ Mapeo a DTO en repository
+    return {
+      id: user.id,
+      email: user.email,
+      fullName: `${user.profile.firstName} ${user.profile.lastName}`,
+      // ❌ Repository conoce formato de respuesta
+      displayName: user.profile.firstName,
+      isActive: user.isActive ? 'Activo' : 'Inactivo'
+    };
+  }
+}
+
+// ✅ Correcto - Repository devuelve entidades
+class UserRepository {
+  async findById(id) {
+    return await this.prisma.user.findUnique({
+      where: { id },
+      include: { profile: true }
+    });
+  }
+}
+
+// ✅ Service maneja el mapeo
+class UserService {
+  async getUserForAPI(id) {
+    const user = await this.userRepository.findById(id);
+    return this.mapToPublicDTO(user);
+  }
+}
+                                 </code></pre>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <div class="comparison-table">
+                         <h3>Comparativa de Arquitecturas</h3>
+                         <table>
+                             <thead>
+                                 <tr>
+                                     <th>Aspecto</th>
+                                     <th>MVC Tradicional</th>
+                                     <th>Clean Architecture</th>
+                                     <th>MVVM (Frontend)</th>
+                                 </tr>
+                             </thead>
+                             <tbody>
+                                 <tr>
+                                     <td>Separación de responsabilidades</td>
+                                     <td>Básica (3 capas)</td>
+                                     <td>Estricta (4+ capas)</td>
+                                     <td>Vista-ViewModel-Modelo</td>
+                                 </tr>
+                                 <tr>
+                                     <td>Testabilidad</td>
+                                     <td>Media</td>
+                                     <td>Alta</td>
+                                     <td>Alta</td>
+                                 </tr>
+                                 <tr>
+                                     <td>Complejidad inicial</td>
+                                     <td>Baja</td>
+                                     <td>Alta</td>
+                                     <td>Media</td>
+                                 </tr>
+                                 <tr>
+                                     <td>Escalabilidad</td>
+                                     <td>Media</td>
+                                     <td>Alta</td>
+                                     <td>Alta</td>
+                                 </tr>
+                                 <tr>
+                                     <td>Dependencias</td>
+                                     <td>Acopladas</td>
+                                     <td>Invertidas</td>
+                                     <td>Binding bidireccional</td>
+                                 </tr>
+                             </tbody>
+                         </table>
+                     </div>
+                     
+                     <div class="checklist">
+                         <h3>✅ Checklist Patrones</h3>
+                         <ul class="checklist-items">
+                             <li>Separar responsabilidades por capas</li>
+                             <li>Evitar lógica de negocio en controllers</li>
+                             <li>Implementar validación en múltiples capas</li>
+                             <li>Usar inyección de dependencias</li>
+                             <li>Mantener repositorios agnósticos a presentación</li>
+                             <li>Aplicar principios SOLID</li>
+                         </ul>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 13: DESARROLLO Y OPERACIÓN -->
+             <section id="desarrollo-operacion">
+                 <h2>🚀 Desarrollo y Operación</h2>
+                 <div class="devops-section">
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>Flujo para Añadir Nueva Entidad</h3>
+                             <div class="workflow-steps">
+                                 <div class="step">
+                                     <h4>1. Análisis y Diseño</h4>
+                                     <ul>
+                                         <li>Definir modelo de dominio</li>
+                                         <li>Identificar relaciones</li>
+                                         <li>Diseñar API endpoints</li>
+                                         <li>Planificar validaciones</li>
+                                     </ul>
+                                 </div>
+                                 
+                                 <div class="step">
+                                     <h4>2. Base de Datos</h4>
+                                     <pre><code class="sql">
+-- migrations/add_products_table.sql
+CREATE TABLE products (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2) NOT NULL,
+  stock INTEGER DEFAULT 0,
+  category_id INTEGER REFERENCES categories(id),
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_products_category ON products(category_id);
+CREATE INDEX idx_products_active ON products(is_active);
+                                     </code></pre>
+                                 </div>
+                                 
+                                 <div class="step">
+                                     <h4>3. Modelo Prisma</h4>
+                                     <pre><code class="prisma">
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  price       Decimal   @db.Decimal(10, 2)
+  stock       Int       @default(0)
+  categoryId  Int       @map("category_id")
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  
+  category    Category  @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+  
+  @@map("products")
+  @@index([categoryId])
+  @@index([isActive])
+}
+                                     </code></pre>
+                                 </div>
+                                 
+                                 <div class="step">
+                                     <h4>4. Repository</h4>
+                                     <pre><code class="javascript">
+class ProductRepository {
+  constructor(prisma) {
+    this.prisma = prisma;
+  }
+  
+  async findMany(filters) {
+    const { page = 1, limit = 10, category, search, active = true } = filters;
+    const skip = (page - 1) * limit;
+    
+    const where = {
+      isActive: active,
+      ...(category && { categoryId: category }),
+      ...(search && {
+        OR: [
+          { name: { contains: search, mode: 'insensitive' } },
+          { description: { contains: search, mode: 'insensitive' } }
+        ]
+      })
+    };
+    
+    const [products, total] = await Promise.all([
+      this.prisma.product.findMany({
+        where,
+        include: { category: true },
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' }
+      }),
+      this.prisma.product.count({ where })
+    ]);
+    
+    return { products, total };
+  }
+  
+  async create(productData) {
+    return await this.prisma.product.create({
+      data: productData,
+      include: { category: true }
+    });
+  }
+  
+  async updateStock(id, quantity, transaction = null) {
+    const client = transaction || this.prisma;
+    
+    return await client.product.update({
+      where: { id },
+      data: {
+        stock: { decrement: quantity }
+      }
+    });
+  }
+}
+                                     </code></pre>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>5. Service y Controller</h3>
+                             <pre><code class="javascript">
+// services/productService.js
+class ProductService {
+  constructor(productRepository, categoryRepository) {
+    this.productRepository = productRepository;
+    this.categoryRepository = categoryRepository;
+  }
+  
+  async createProduct(productData) {
+    // Validar categoría existe
+    const category = await this.categoryRepository.findById(productData.categoryId);
+    if (!category) {
+      throw new BusinessError('CATEGORY_NOT_FOUND', 'Categoría no encontrada');
+    }
+    
+    // Validar precio positivo
+    if (productData.price <= 0) {
+      throw new ValidationError('INVALID_PRICE', 'El precio debe ser positivo');
+    }
+    
+    const product = await this.productRepository.create(productData);
+    return this.mapToPublicProduct(product);
+  }
+  
+  async getProducts(filters) {
+    const result = await this.productRepository.findMany(filters);
+    
+    return {
+      products: result.products.map(p => this.mapToPublicProduct(p)),
+      total: result.total,
+      page: filters.page || 1,
+      limit: filters.limit || 10,
+      hasNext: ((filters.page || 1) * (filters.limit || 10)) < result.total
+    };
+  }
+  
+  mapToPublicProduct(product) {
+    return {
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      price: parseFloat(product.price),
+      stock: product.stock,
+      category: product.category,
+      isActive: product.isActive,
+      createdAt: product.createdAt
+    };
+  }
+}
+
+// controllers/productController.js
+class ProductController {
+  constructor(productService) {
+    this.productService = productService;
+  }
+  
+  async getProducts(req, res) {
+    try {
+      const filters = {
+        page: parseInt(req.query.page) || 1,
+        limit: Math.min(parseInt(req.query.limit) || 10, 100),
+        category: req.query.category ? parseInt(req.query.category) : undefined,
+        search: req.query.search,
+        active: req.query.active !== 'false'
+      };
+      
+      const result = await this.productService.getProducts(filters);
+      
+      res.json({
+        success: true,
+        data: result
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+  
+  async createProduct(req, res, next) {
+    try {
+      const product = await this.productService.createProduct(req.validatedData);
+      
+      res.status(201).json({
+        success: true,
+        data: product
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+}
+                             </code></pre>
+                             
+                             <h3>6. Rutas y Validación</h3>
+                             <pre><code class="javascript">
+// routes/productRoutes.js
+const { z } = require('zod');
+
+const createProductSchema = z.object({
+  name: z.string().min(2).max(255),
+  description: z.string().optional(),
+  price: z.number().positive(),
+  stock: z.number().int().min(0).default(0),
+  categoryId: z.number().int().positive(),
+  isActive: z.boolean().default(true)
+});
+
+router.get('/products', 
+  authenticateToken,
+  productController.getProducts
+);
+
+router.post('/products',
+  authenticateToken,
+  requireRole(['ADMIN']),
+  validate(createProductSchema),
+  productController.createProduct
+);
+
+router.put('/products/:id',
+  authenticateToken,
+  requireRole(['ADMIN']),
+  validate(updateProductSchema),
+  productController.updateProduct
+);
+                             </code></pre>
+                             
+                             <h3>7. Tests</h3>
+                             <pre><code class="javascript">
+// tests/productService.test.js
+describe('ProductService', () => {
+  let productService;
+  let mockProductRepository;
+  let mockCategoryRepository;
+  
+  beforeEach(() => {
+    mockProductRepository = {
+      create: jest.fn(),
+      findMany: jest.fn()
+    };
+    mockCategoryRepository = {
+      findById: jest.fn()
+    };
+    
+    productService = new ProductService(
+      mockProductRepository,
+      mockCategoryRepository
+    );
+  });
+  
+  describe('createProduct', () => {
+    it('should create product successfully', async () => {
+      // Arrange
+      const productData = {
+        name: 'Test Product',
+        price: 99.99,
+        categoryId: 1
+      };
+      
+      mockCategoryRepository.findById.mockResolvedValue({ id: 1, name: 'Category' });
+      mockProductRepository.create.mockResolvedValue({
+        id: 1,
+        ...productData,
+        category: { id: 1, name: 'Category' }
+      });
+      
+      // Act
+      const result = await productService.createProduct(productData);
+      
+      // Assert
+      expect(result).toHaveProperty('id', 1);
+      expect(result).toHaveProperty('name', 'Test Product');
+      expect(mockCategoryRepository.findById).toHaveBeenCalledWith(1);
+      expect(mockProductRepository.create).toHaveBeenCalledWith(productData);
+    });
+    
+    it('should throw error if category not found', async () => {
+      // Arrange
+      mockCategoryRepository.findById.mockResolvedValue(null);
+      
+      // Act & Assert
+      await expect(
+        productService.createProduct({ categoryId: 999 })
+      ).rejects.toThrow('Categoría no encontrada');
+    });
+  });
+});
+                             </code></pre>
+                         </div>
+                     </div>
+                     
+                     <div class="observability-section">
+                         <h3>Observabilidad y Monitoreo</h3>
+                         <div class="three-columns">
+                             <div class="column">
+                                 <h4>Logs Estructurados</h4>
+                                 <pre><code class="javascript">
+// utils/logger.js
+const winston = require('winston');
+
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.errors({ stack: true }),
+    winston.format.json()
+  ),
+  defaultMeta: { 
+    service: 'api',
+    version: process.env.APP_VERSION 
+  },
+  transports: [
+    new winston.transports.File({ 
+      filename: 'logs/error.log', 
+      level: 'error' 
+    }),
+    new winston.transports.File({ 
+      filename: 'logs/combined.log' 
+    })
+  ]
+});
+
+// Uso en servicios
+logger.info('User created', {
+  userId: user.id,
+  email: user.email,
+  correlationId: req.correlationId,
+  duration: Date.now() - startTime
+});
+                                 </code></pre>
+                             </div>
+                             
+                             <div class="column">
+                                 <h4>Métricas Básicas</h4>
+                                 <pre><code class="javascript">
+// middlewares/metrics.js
+const promClient = require('prom-client');
+
+const httpRequestDuration = new promClient.Histogram({
+  name: 'http_request_duration_seconds',
+  help: 'Duration of HTTP requests in seconds',
+  labelNames: ['method', 'route', 'status_code']
+});
+
+const httpRequestTotal = new promClient.Counter({
+  name: 'http_requests_total',
+  help: 'Total number of HTTP requests',
+  labelNames: ['method', 'route', 'status_code']
+});
+
+const metricsMiddleware = (req, res, next) => {
+  const start = Date.now();
+  
+  res.on('finish', () => {
+    const duration = (Date.now() - start) / 1000;
+    const route = req.route?.path || req.path;
+    
+    httpRequestDuration
+      .labels(req.method, route, res.statusCode)
+      .observe(duration);
+      
+    httpRequestTotal
+      .labels(req.method, route, res.statusCode)
+      .inc();
+  });
+  
+  next();
+};
+                                 </code></pre>
+                             </div>
+                             
+                             <div class="column">
+                                 <h4>Health Checks</h4>
+                                 <pre><code class="javascript">
+// routes/healthRoutes.js
+router.get('/health', async (req, res) => {
+  const checks = {
+    database: await checkDatabase(),
+    redis: await checkRedis(),
+    external_api: await checkExternalAPI()
+  };
+  
+  const isHealthy = Object.values(checks)
+    .every(check => check.status === 'ok');
+  
+  res.status(isHealthy ? 200 : 503).json({
+    status: isHealthy ? 'healthy' : 'unhealthy',
+    timestamp: new Date().toISOString(),
+    checks,
+    version: process.env.APP_VERSION
+  });
+});
+
+async function checkDatabase() {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    return { status: 'ok', responseTime: '< 100ms' };
+  } catch (error) {
+    return { status: 'error', message: error.message };
+  }
+}
+                                 </code></pre>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <div class="checklist">
+                         <h3>✅ Checklist Desarrollo</h3>
+                         <ul class="checklist-items">
+                             <li>Seguir flujo estructurado para nuevas entidades</li>
+                             <li>Implementar tests unitarios y de integración</li>
+                             <li>Configurar logging estructurado</li>
+                             <li>Monitorear métricas básicas</li>
+                             <li>Implementar health checks</li>
+                             <li>Documentar APIs y procesos</li>
+                         </ul>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 14: GLOSARIO -->
+             <section id="glosario">
+                 <h2>📖 Glosario de Términos</h2>
+                 <div class="glossary-section">
+                     <div class="three-columns">
+                         <div class="column">
+                             <h3>Arquitectura</h3>
+                             <dl class="glossary-list">
+                                 <dt>API</dt>
+                                 <dd>Application Programming Interface - Interfaz que define cómo interactuar con un sistema</dd>
+                                 
+                                 <dt>REST</dt>
+                                 <dd>Representational State Transfer - Estilo arquitectónico para servicios web</dd>
+                                 
+                                 <dt>SPA</dt>
+                                 <dd>Single Page Application - Aplicación web que carga una sola página HTML</dd>
+                                 
+                                 <dt>MVC</dt>
+                                 <dd>Model-View-Controller - Patrón arquitectónico de separación de responsabilidades</dd>
+                                 
+                                 <dt>ORM</dt>
+                                 <dd>Object-Relational Mapping - Técnica para mapear objetos a tablas de BD</dd>
+                                 
+                                 <dt>DTO</dt>
+                                 <dd>Data Transfer Object - Objeto para transferir datos entre capas</dd>
+                                 
+                                 <dt>CRUD</dt>
+                                 <dd>Create, Read, Update, Delete - Operaciones básicas de datos</dd>
+                             </dl>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Seguridad</h3>
+                             <dl class="glossary-list">
+                                 <dt>JWT</dt>
+                                 <dd>JSON Web Token - Estándar para tokens de autenticación</dd>
+                                 
+                                 <dt>CORS</dt>
+                                 <dd>Cross-Origin Resource Sharing - Mecanismo para permitir recursos entre dominios</dd>
+                                 
+                                 <dt>Rate Limiting</dt>
+                                 <dd>Técnica para limitar número de peticiones por tiempo</dd>
+                                 
+                                 <dt>Hash</dt>
+                                 <dd>Función que convierte datos en cadena de longitud fija</dd>
+                                 
+                                 <dt>Salt</dt>
+                                 <dd>Datos aleatorios añadidos antes del hash para mayor seguridad</dd>
+                                 
+                                 <dt>HTTPS</dt>
+                                 <dd>HTTP Secure - Protocolo HTTP con cifrado TLS/SSL</dd>
+                                 
+                                 <dt>XSS</dt>
+                                 <dd>Cross-Site Scripting - Vulnerabilidad de inyección de scripts</dd>
+                             </dl>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Base de Datos</h3>
+                             <dl class="glossary-list">
+                                 <dt>Migración</dt>
+                                 <dd>Script para modificar estructura de base de datos</dd>
+                                 
+                                 <dt>Seed</dt>
+                                 <dd>Datos iniciales para poblar la base de datos</dd>
+                                 
+                                 <dt>Índice</dt>
+                                 <dd>Estructura que mejora velocidad de consultas</dd>
+                                 
+                                 <dt>Transacción</dt>
+                                 <dd>Conjunto de operaciones que se ejecutan como unidad</dd>
+                                 
+                                 <dt>N+1 Query</dt>
+                                 <dd>Anti-patrón que ejecuta consultas adicionales innecesarias</dd>
+                                 
+                                 <dt>Paginación</dt>
+                                 <dd>Técnica para dividir resultados grandes en páginas</dd>
+                                 
+                                 <dt>Foreign Key</dt>
+                                 <dd>Campo que referencia la clave primaria de otra tabla</dd>
+                             </dl>
+                         </div>
+                     </div>
+                     
+                     <div class="three-columns">
+                         <div class="column">
+                             <h3>Frontend</h3>
+                             <dl class="glossary-list">
+                                 <dt>Component</dt>
+                                 <dd>Elemento reutilizable de interfaz de usuario</dd>
+                                 
+                                 <dt>State</dt>
+                                 <dd>Datos que pueden cambiar y afectan la renderización</dd>
+                                 
+                                 <dt>Props</dt>
+                                 <dd>Propiedades pasadas a un componente</dd>
+                                 
+                                 <dt>Hook</dt>
+                                 <dd>Función que permite usar estado en componentes funcionales</dd>
+                                 
+                                 <dt>Virtual DOM</dt>
+                                 <dd>Representación en memoria del DOM real para optimización</dd>
+                                 
+                                 <dt>Bundle</dt>
+                                 <dd>Archivo que contiene código JavaScript empaquetado</dd>
+                             </dl>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Backend</h3>
+                             <dl class="glossary-list">
+                                 <dt>Middleware</dt>
+                                 <dd>Función que se ejecuta entre request y response</dd>
+                                 
+                                 <dt>Controller</dt>
+                                 <dd>Capa que maneja requests HTTP y coordina respuestas</dd>
+                                 
+                                 <dt>Service</dt>
+                                 <dd>Capa que contiene lógica de negocio</dd>
+                                 
+                                 <dt>Repository</dt>
+                                 <dd>Patrón para abstraer acceso a datos</dd>
+                                 
+                                 <dt>Dependency Injection</dt>
+                                 <dd>Técnica para proveer dependencias desde el exterior</dd>
+                                 
+                                 <dt>Business Logic</dt>
+                                 <dd>Reglas y procesos específicos del dominio</dd>
+                             </dl>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>DevOps</h3>
+                             <dl class="glossary-list">
+                                 <dt>CI/CD</dt>
+                                 <dd>Continuous Integration/Continuous Deployment</dd>
+                                 
+                                 <dt>Container</dt>
+                                 <dd>Unidad de software que empaqueta código y dependencias</dd>
+                                 
+                                 <dt>Load Balancer</dt>
+                                 <dd>Distribuye tráfico entre múltiples servidores</dd>
+                                 
+                                 <dt>Monitoring</dt>
+                                 <dd>Observación continua del estado del sistema</dd>
+                                 
+                                 <dt>Logging</dt>
+                                 <dd>Registro de eventos y actividades del sistema</dd>
+                                 
+                                 <dt>Metrics</dt>
+                                 <dd>Medidas cuantitativas del rendimiento del sistema</dd>
+                             </dl>
+                         </div>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 15: PREGUNTAS DE REPASO -->
+             <section id="preguntas-repaso">
+                 <h2>❓ Preguntas de Repaso</h2>
+                 <div class="quiz-section">
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>Preguntas</h3>
+                             <div class="question-list">
+                                 <div class="question">
+                                     <h4>1. Arquitectura General</h4>
+                                     <p>¿Cuáles son las responsabilidades principales de cada capa en una arquitectura de 3 capas?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>2. Flujo de Request</h4>
+                                     <p>Describe el flujo completo de una petición HTTP desde el navegador hasta la base de datos.</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>3. Autenticación</h4>
+                                     <p>¿Cuál es la diferencia entre autenticación y autorización? ¿Cómo implementarías ambas con JWT?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>4. Validación</h4>
+                                     <p>¿Por qué es importante validar datos tanto en frontend como en backend? ¿Qué tipo de validaciones van en cada capa?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>5. Manejo de Errores</h4>
+                                     <p>¿Cómo manejarías un error 500 en el frontend? ¿Y un error 422 de validación?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>6. Base de Datos</h4>
+                                     <p>¿Qué es el problema N+1 y cómo lo solucionarías?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>7. API Design</h4>
+                                     <p>Diseña los endpoints REST para un sistema de blog (posts, comentarios, usuarios).</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>8. Seguridad</h4>
+                                     <p>¿Qué medidas de seguridad implementarías en una API pública?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>9. Performance</h4>
+                                     <p>¿Cómo optimizarías una consulta que devuelve 10,000 usuarios con paginación?</p>
+                                 </div>
+                                 
+                                 <div class="question">
+                                     <h4>10. Testing</h4>
+                                     <p>¿Qué tipos de tests escribirías para un endpoint de creación de usuarios?</p>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Respuestas</h3>
+                             <div class="answer-list">
+                                 <div class="answer">
+                                     <h4>1. Arquitectura General</h4>
+                                     <p><strong>Presentación:</strong> UI/UX, validación de entrada, manejo de estado.<br>
+                                     <strong>Lógica de Negocio:</strong> Reglas de dominio, validaciones, orquestación.<br>
+                                     <strong>Datos:</strong> Persistencia, consultas, transacciones.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>2. Flujo de Request</h4>
+                                     <p>Navegador → Router Frontend → API Client → Router Backend → Middlewares → Controller → Service → Repository → ORM → Database → Response</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>3. Autenticación</h4>
+                                     <p><strong>Autenticación:</strong> Verificar identidad (login).<br>
+                                     <strong>Autorización:</strong> Verificar permisos (roles).<br>
+                                     JWT: Token firmado con claims del usuario, verificado en middleware.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>4. Validación</h4>
+                                     <p><strong>Frontend:</strong> UX inmediata, formato básico.<br>
+                                     <strong>Backend:</strong> Seguridad, reglas de negocio, integridad.<br>
+                                     Nunca confiar solo en validación frontend.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>5. Manejo de Errores</h4>
+                                     <p><strong>500:</strong> Mensaje genérico, log del error, retry automático.<br>
+                                     <strong>422:</strong> Mostrar errores específicos por campo, resaltar campos inválidos.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>6. Base de Datos</h4>
+                                     <p>N+1: Consulta inicial + N consultas adicionales.<br>
+                                     <strong>Solución:</strong> Eager loading, includes, joins, DataLoader.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>7. API Design</h4>
+                                     <pre><code>
+GET    /api/posts
+POST   /api/posts
+GET    /api/posts/:id
+PUT    /api/posts/:id
+DELETE /api/posts/:id
+GET    /api/posts/:id/comments
+POST   /api/posts/:id/comments
+                                     </code></pre>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>8. Seguridad</h4>
+                                     <p>HTTPS, JWT, Rate limiting, CORS, Helmet, Validación, Sanitización, Logs de seguridad.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>9. Performance</h4>
+                                     <p>Paginación cursor-based, índices en BD, cache, select específico, lazy loading.</p>
+                                 </div>
+                                 
+                                 <div class="answer">
+                                     <h4>10. Testing</h4>
+                                     <p><strong>Unitarios:</strong> Service, Repository.<br>
+                                     <strong>Integración:</strong> Controller + BD.<br>
+                                     <strong>E2E:</strong> Request completo.</p>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- SLIDE 16: CONCLUSIONES -->
+             <section id="conclusiones">
+                 <h2>🎯 Conclusiones y Próximos Pasos</h2>
+                 <div class="conclusions-section">
+                     <div class="two-columns">
+                         <div class="column">
+                             <h3>Conceptos Clave Aprendidos</h3>
+                             <ul class="key-concepts">
+                                 <li>Separación clara de responsabilidades por capas</li>
+                                 <li>Flujo end-to-end de peticiones HTTP</li>
+                                 <li>Patrones de arquitectura y anti-patrones</li>
+                                 <li>Seguridad en múltiples niveles</li>
+                                 <li>Manejo robusto de errores</li>
+                                 <li>Optimización de consultas y performance</li>
+                                 <li>Contratos de API bien definidos</li>
+                                 <li>Observabilidad y monitoreo</li>
+                             </ul>
+                             
+                             <h3>Mejores Prácticas</h3>
+                             <ul class="best-practices">
+                                 <li>Validar en frontend y backend</li>
+                                 <li>Usar transacciones para operaciones críticas</li>
+                                 <li>Implementar logging estructurado</li>
+                                 <li>Documentar APIs con OpenAPI</li>
+                                 <li>Escribir tests en múltiples niveles</li>
+                                 <li>Manejar errores específicamente</li>
+                                 <li>Optimizar consultas de base de datos</li>
+                                 <li>Aplicar principios SOLID</li>
+                             </ul>
+                         </div>
+                         
+                         <div class="column">
+                             <h3>Próximos Pasos</h3>
+                             <div class="next-steps">
+                                 <div class="step-category">
+                                     <h4>🔰 Principiante</h4>
+                                     <ul>
+                                         <li>Implementar CRUD básico</li>
+                                         <li>Agregar autenticación JWT</li>
+                                         <li>Crear validaciones robustas</li>
+                                         <li>Manejar errores apropiadamente</li>
+                                     </ul>
+                                 </div>
+                                 
+                                 <div class="step-category">
+                                     <h4>🔸 Intermedio</h4>
+                                     <ul>
+                                         <li>Implementar Clean Architecture</li>
+                                         <li>Agregar tests automatizados</li>
+                                         <li>Optimizar performance de BD</li>
+                                         <li>Configurar CI/CD básico</li>
+                                     </ul>
+                                 </div>
+                                 
+                                 <div class="step-category">
+                                     <h4>🔹 Avanzado</h4>
+                                     <ul>
+                                         <li>Microservicios y Event Sourcing</li>
+                                         <li>Caching distribuido</li>
+                                         <li>Observabilidad completa</li>
+                                         <li>Escalabilidad horizontal</li>
+                                     </ul>
+                                 </div>
+                             </div>
+                             
+                             <h3>Recursos Adicionales</h3>
+                             <ul class="resources">
+                                 <li>📚 Clean Architecture - Robert Martin</li>
+                                 <li>🌐 REST API Design Best Practices</li>
+                                 <li>🔒 OWASP Security Guidelines</li>
+                                 <li>📊 Database Performance Tuning</li>
+                                 <li>🧪 Testing Strategies and Patterns</li>
+                                 <li>📈 Monitoring and Observability</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div class="final-message">
+                         <h3>¡Gracias por tu atención!</h3>
+                         <p>La arquitectura web es un campo en constante evolución. Los principios fundamentales que hemos cubierto te proporcionan una base sólida, pero recuerda que la práctica y la experiencia son clave para dominar estos conceptos.</p>
+                         
+                         <div class="contact-info">
+                             <p><strong>¿Preguntas?</strong> No dudes en contactar para aclaraciones o discusiones más profundas sobre cualquier tema cubierto.</p>
+                         </div>
+                     </div>
+                 </div>
+             </section>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/search/search.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom/zoom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    
+    <!-- Script personalizado -->
+    <script src="assets/presentation.js"></script>
+</body>
+</html>
